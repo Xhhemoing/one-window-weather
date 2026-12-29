@@ -23,13 +23,28 @@ main:not(.detail) small{visibility:hidden}
 .detail button{padding:0 .8em}
 /*EMBED*/
 main aside,main.detail aside{justify-content:center}main aside small{display:none}/*oww-v2-viral*/
-main aside{gap:6px;flex-wrap:wrap;padding:0 8px}
-aside button.mini-pill{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,246,217,.45);background:rgba(16,41,57,.78);color:#fff6d9;cursor:pointer;backdrop-filter:blur(4px);white-space:nowrap}
-aside button.mini-pill.glow{border-color:#ffdb77;color:#ffdb77;box-shadow:0 0 10px rgba(255,219,119,.35)}
-#owwToast{position:fixed;left:50%;top:62px;transform:translateX(-50%) translateY(-8px);z-index:40;background:rgba(16,41,57,.92);color:#fff6d9;border:1px solid #ffdb77;border-radius:999px;padding:7px 14px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-#owwToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+main aside{gap:5px;flex-wrap:nowrap;padding:0 6px}
+aside button{padding:0 .65em;white-space:nowrap}
+aside button.mini-pill{font-size:clamp(12px,calc(22 * var(--unit)),15px);padding:0 .65em;border:0;background:transparent;color:#fff6d9;cursor:pointer;white-space:nowrap}
+aside button.mini-pill::before{content:"";position:absolute;inset:7px 0;background:#19394ce8;box-shadow:inset 0 1px 0 #86c1b5,0 2px 0 #182934;z-index:-1;clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 4px) calc(100% - 3px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 3px),0 calc(100% - 3px),0 3px,4px 3px)}
+aside button.mini-pill.glow{color:#ffeb99}
+aside button.mini-pill.glow::before{background:#29493be8;box-shadow:inset 0 1px 0 #ffdb77,0 2px 0 #162822}
+#shareBtn.glow::before{background:#3a4b2de8;box-shadow:inset 0 1px 0 #ffdb77,0 2px 0 #1a2414}
+#owwShareBar{position:fixed;left:50%;top:calc(var(--top,0px) + 52px);transform:translateX(-50%);z-index:45;display:none;align-items:center;gap:6px;width:min(calc(100vw - 16px),420px);padding:6px 8px;background:rgba(16,41,57,.96);border:2px solid #ffdb77;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#owwShareBar.show{display:flex}
+#owwShareBar input{flex:1;min-width:0;height:36px;padding:0 8px;background:#0e2533;color:#fff6d9;border:1px solid #5c8a96;font:16px system-ui,sans-serif}
+#owwShareBar button{min-height:44px;min-width:44px;padding:0 10px;font-size:13px}
+#owwToast{position:fixed;left:50%;bottom:calc(var(--bottom,0px) + 12px);transform:translateX(-50%) translateY(8px);z-index:40;max-width:min(calc(100vw - 24px),460px);background:rgba(16,41,57,.95);color:#fff6d9;border:2px solid #ffdb77;padding:7px 14px;font-size:13px;line-height:1.35;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:normal;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+main.detail #owwToast{bottom:auto;top:calc(var(--top,0px) + 98px);transform:translateX(-50%) translateY(-8px)}
+#owwToast.show,main.detail #owwToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:420px){
+ main aside{gap:4px;padding:0 4px}
+ aside button{font-size:12px;padding:0 7px}
+ aside button.mini-pill{font-size:12px;padding:0 7px}
+ aside .hide-xs{display:none}
+}
 </style></head><body>
-<main><canvas aria-label="一窗天气互动沙盘"></canvas><aside><small>一窗天气</small><button id="switch">进画里 →</button><button id="skyBtn" class="mini-pill" type="button">🌙 星夜</button><button id="cardBtn" class="mini-pill" type="button">🏮 0/6 · 存明信片</button></aside><div id="owwToast"></div></main>
+<main><canvas aria-label="一窗天气互动沙盘"></canvas><aside><small>一窗天气</small><button id="switch">进画里 →</button><button id="skyBtn" class="mini-pill" type="button">星夜</button><button id="cardBtn" class="mini-pill" type="button" aria-label="保存明信片">灯 0/6<span class="hide-xs"> · 明信片</span></button><button id="shareBtn" class="mini-pill" type="button" aria-label="复制挑战链接给朋友">考朋友</button></aside><div id="owwShareBar" role="region" aria-label="挑战链接"><input id="owwShareInput" type="text" readonly aria-label="可复制的挑战链接"><button id="owwShareCopy" type="button">复制</button><button id="owwShareClose" type="button" aria-label="关闭">×</button></div><div id="owwToast" role="status" aria-live="polite"></div></main>
 <script>
 'use strict';
 const cnv=document.querySelector('canvas'),g2=cnv.getContext('2d',{alpha:false}),main=document.querySelector('main');
@@ -6902,7 +6917,7 @@ function paintRainbow(g,left) {
       ripple(flower.x,flower.y,spectrum[flower.tint-1],10);
       lure={x:flower.x,y:flower.y+5,t:clock};
       sound.waterDrop(flower.y/H);
-      remindView('再提一盏，或点右上角存明信片');if(window.__owwUnlock)window.__owwUnlock(flower.tint);
+      remindView('灯亮啦，点「考朋友」或存明信片');if(window.__owwUnlock)window.__owwUnlock(flower.tint);
     } else {sound.tone(523,.62,.05);sound.tone(784,.53,.025);}
     savePlay();
   }
@@ -9095,11 +9110,23 @@ function feedStart(){
 }
 function windowLine(entry='进画里'){
  const age=uiTime-chirpAt,lotus=actors.some(a=>a.tint&&!a.dead);
+ const ct=window.__owwChallenge||0,won=!!window.__owwChallengeWon;
+ const cNames=['','绯红','暖橙','琥珀','翠影','天青','紫雪'];
+ const cPos=['','左端','偏左','中左','中右','偏右','右端'];
  if(chirp&&age>=0&&age<(lotus?Math.min(1.65,chirpFor):chirpFor))return chirp;
+ if(ct&&!won){
+  const match=actors.some(a=>a.type==='lotus'&&a.tint===ct&&!a.dead);
+  if(match)return '点「'+cNames[ct]+'」花，提灯完成';
+  if(lotus&&!hasBow())return '点水里的花提灯，或再点彩虹';
+  if(hasBow())return '点彩虹'+cPos[ct]+'下雪，出'+cNames[ct]+'灯';
+  if(clock-lastRain<10)return '挑战「'+cNames[ct]+'灯」· 再点阳光';
+  return '挑战「'+cNames[ct]+'灯」· 先点落雨';
+ }
  if(!feedVisit)return feedStart();
- if(!lotus&&selection==='water'&&clock-lastRain<10)return '再点「阳光」出彩虹';
- if(!lotus&&selection==='sun'&&hasBow())return '点彩虹，下一场雪';
- const next=lotus?'提一盏花灯':hasBow()?'画彩色的雪':selection==='water'?'画一场雨':'去池边种花';
+ if(lotus)return '点水里的花，提一盏灯';
+ if(selection==='water'&&clock-lastRain<10)return '再点「阳光」出彩虹';
+ if(selection==='sun'&&hasBow())return '点彩虹不同位置，下雪染花色';
+ const next=hasBow()?'画彩色的雪':selection==='water'?'画一场雨':'去池边种花';
  return entry+'，'+next
 }
 function skyTitle(g,L,font,entry){
@@ -9118,7 +9145,7 @@ function skyTitle(g,L,font,entry){
   px(g,ink,u-8,v-3,16,6);px(g,ink,u-3,v-10,6,20);
   px(g,'#ffda76',u-6,v-1,12,3);px(g,paper,u-1,v-8,3,16)
  }
- const hint=line.startsWith(entry),width=Math.min(span-6,line.length*30+36);
+ const hint=line.startsWith(entry),width=Math.min(span-6,line.length*30+52);
  const h=L.compact?38:40,base=L.compact?y+41:y+53;
  stepPanel(g,x-width/2,base,width,h,ink,6);
  pixelWord(g,line,x,base+Math.floor(h/2),30,hint?'#ffe08a':'#fff5cf',font,width-16)
@@ -9171,7 +9198,11 @@ function showWeather(pt){
  localWord(pt);
  skyPulse={k:selection,t:uiTime,x:pt.x,y:pt.rawY};
  if(selection==='water')birdsay('再点「阳光」出彩虹',2.8);
- if(selection==='sun'&&hasBow())birdsay('点彩虹，下一场雪',3.4);
+ if(selection==='sun'&&hasBow()){
+  const ct=window.__owwChallenge||0;
+  const cPos=['','左端','偏左','中左','中右','偏右','右端'];
+  birdsay(ct&&!window.__owwChallengeWon?'点彩虹'+cPos[ct]+'下雪':'点彩虹不同处下雪',3.4);
+ }
  if(selection==='snow'&&!hasBow())birdsay('雪落到山上了。',2);
  if(selection==='hand'){windTick=uiTime;birdsay('树上的花跑啦。',1.7)}
  return true
@@ -9197,7 +9228,7 @@ function pointWeather(pt){
 function weatherCharm(g,b,font,pressed){
  const k=b.key,x=Math.round(b.x+b.w/2),y=Math.round(b.y+b.h/2);
  const age=uiTime-charmTime,selected=past.length>0&&selection===k;
- const invite=nextBottle()===k&&k!=='snow';
+ const invite=nextBottle()===k;
  const excited=charmKey===k&&age<.34;
  const lift=pressed?5:excited?-Math.round(9*sin(age/.34*Math.PI)):invite?Math.round(-4+3*sin(uiTime*5)):0;
  const top=y-10+lift;
@@ -9313,6 +9344,31 @@ function nearWindow(g,L){
   if(x>102&&x<598&&j%3)continue;
   px(g,mode===2?'#faea9580':j%2?'#fff3c5bb':'#ffb9adce',x,y,4+3*phase,3);
  }
+ // Diegetic target markers attached directly to the real rainbow arc or lotus.
+ if(L.feed||viewing){
+  const r=L.r,bob=Math.round(3*sin(uiTime*5));
+  const ct=window.__owwChallenge||0,won=!!window.__owwChallengeWon;
+  const unlifted=actors.filter(a=>a.type==='lotus'&&spectrum[a.tint-1]&&!a.dead&&!play.lights.some(l=>l.tint===a.tint&&clock-l.t<15));
+  const pickFlower=(ct&&!won?unlifted.find(a=>a.tint===ct):null)||unlifted[0];
+  if(pickFlower){
+   const fx=Math.round(r.ox+r.cell*pickFlower.x),fy=Math.round(r.oy+r.cell*(pickFlower.y-6)-18+bob);
+   if(fy>L.upper+8&&fy<L.lower-8){
+    const fc=spectrum[pickFlower.tint-1];
+    px(g,'#153548',fx-10,fy-14,20,18);px(g,'#153548',fx-5,fy-20,10,8);
+    px(g,fc,fx-6,fy-10,12,8);px(g,fc,fx-3,fy-16,6,8);px(g,'#fff8d3',fx-2,fy-12,4,6);
+    px(g,'#153548',fx-4,fy+4,8,10);px(g,'#fff8d3',fx-2,fy+4,4,7);
+   }
+  }else if(L.feed&&hasBow()&&!actors.some(a=>a.type==='lotus'&&!a.dead&&(!ct||won||a.tint===ct))){
+   const targetX=[69,44,52,63,74,84,95][ct&&!won?ct:0];
+   const dx=targetX+.5-bow.x,ty=bow.y-Math.sqrt(Math.max(1,(bow.r-4)**2-dx*dx));
+   const bx=Math.round(r.ox+r.cell*targetX),by=Math.round(r.oy+r.cell*ty-16+bob);
+   if(by>L.upper+8&&by<L.lower-8){
+    const bc=ct&&!won?spectrum[ct-1]:'#fff6c1';
+    px(g,'#153548',bx-12,by-12,24,14);px(g,'#153548',bx-8,by+2,16,6);px(g,'#153548',bx-4,by+8,8,6);
+    px(g,bc,bx-8,by-9,16,8);px(g,bc,bx-5,by-1,10,5);px(g,'#fff8d3',bx-2,by+4,4,5);
+   }
+  }
+ }
  if(!skyPulse)return;
  const age=uiTime-skyPulse.t;if(age<0||age>3.8)return;
  const effect=skyPulse.k,r=L.r;
@@ -9403,40 +9459,130 @@ function step(t){
 
 (function(){
  const NAMES=['','绯红灯','暖橙灯','琥珀灯','翠影灯','天青灯','紫雪灯'];
+ const SHORT=['','绯红','暖橙','琥珀','翠影','天青','紫雪'];
+ const POS=['','左端','偏左','中左','中右','偏右','右端'];
  const COLS=['','#ff6574','#ff9950','#ffce45','#52d6a2','#4cb5ff','#ad87f1'];
  const KEY='oww_lanterns_v2';
  let got=[];
  try{got=JSON.parse(localStorage.getItem(KEY)||'[]').filter(n=>n>=1&&n<=6);}catch(e){}
  let lastTint=got[got.length-1]||0;
+ let litThisRun=0;
+ let challengeTint=0;
+ let challengeWon=false;
  const cardBtn=document.getElementById('cardBtn');
  const skyBtn=document.getElementById('skyBtn');
+ const shareBtn=document.getElementById('shareBtn');
+ const shareBar=document.getElementById('owwShareBar');
+ const shareInput=document.getElementById('owwShareInput');
+ const shareCopy=document.getElementById('owwShareCopy');
+ const shareClose=document.getElementById('owwShareClose');
  const toast=document.getElementById('owwToast');
  let tt=0;
- function showToast(msg){
+ function parseParams(){
+  let raw=location.search||'';
+  if(!raw&&location.hash.includes('?'))raw=location.hash.slice(location.hash.indexOf('?'));
+  const p=new URLSearchParams(raw);
+  const s=p.get('s');
+  const mRaw=p.get('m');
+  const cRaw=p.get('c');
+  const scene=scenes.includes(s)?s:null;
+  const mNum=mRaw!==null&&/^[012]$/.test(mRaw)?Number(mRaw):null;
+  const cNum=cRaw!==null&&/^[1-6]$/.test(cRaw)?Number(cRaw):0;
+  return {scene,mode:mNum,tint:cNum};
+ }
+ function showToast(msg,ms=3600){
   toast.textContent=msg;toast.classList.add('show');
-  clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3200);
+  clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),ms);
  }
  function syncCard(){
-  cardBtn.textContent='🏮 '+got.length+'/6 · 存明信片';
+  cardBtn.innerHTML='灯 '+got.length+'/6<span class="hide-xs"> · 明信片</span>';
   if(got.length>0)cardBtn.classList.add('glow');
+  const shareTint=litThisRun||challengeTint||lastTint;
+  if(shareTint){
+   shareBtn.classList.add('glow');
+   shareBtn.textContent='考朋友·'+SHORT[shareTint];
+   shareBtn.setAttribute('aria-label','复制'+NAMES[shareTint]+'挑战链接给朋友');
+  }else{
+   shareBtn.classList.remove('glow');
+   shareBtn.textContent='考朋友';
+   shareBtn.setAttribute('aria-label','复制当前场景链接给朋友');
+  }
+ }
+ function buildShareUrl(){
+  const base=location.href.split('#')[0].split('?')[0];
+  const shareTint=litThisRun||challengeTint||lastTint;
+  const m=shareTint&&mode===2?0:mode;
+  const q=new URLSearchParams({s:worldId,m:String(m)});
+  if(shareTint)q.set('c',String(shareTint));
+  return base+'?'+q.toString();
+ }
+ function fallbackCopy(text){
+  shareInput.value=text;
+  shareBar.classList.add('show');
+  shareInput.focus();shareInput.select();
+  try{return document.execCommand('copy');}catch(e){return false;}
+ }
+ function shareChallenge(){
+  const url=buildShareUrl();
+  const shareTint=litThisRun||challengeTint||lastTint;
+  const doneMsg=shareTint?'已复制「'+NAMES[shareTint]+'」挑战链接，发给朋友就能试':'已复制当前风景链接；先点灯就能带颜色考朋友';
+  const showManual=()=>{
+   shareInput.value=url;
+   shareBar.classList.add('show');
+   showToast(shareTint?'点「复制」或长按链接，把「'+NAMES[shareTint]+'」考题发给朋友':'点「复制」或长按链接发给朋友',4200);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(url).then(()=>{
+    shareInput.value=url;
+    showToast(doneMsg,3800);
+   }).catch(()=>{
+    if(fallbackCopy(url))showToast(doneMsg,3800);
+    else showManual();
+   });
+  }else{
+   if(fallbackCopy(url))showToast(doneMsg,3800);
+   else showManual();
+  }
  }
  syncCard();
+ window.__owwChallenge=0;
+ window.__owwChallengeWon=false;
  window.__owwUnlock=function(tint){
   if(!tint||tint<1||tint>6)return;
+  litThisRun=tint;
   lastTint=tint;
   const isNew=!got.includes(tint);
   if(isNew){got.push(tint);try{localStorage.setItem(KEY,JSON.stringify(got));}catch(e){}}
   syncCard();
-  showToast((isNew?'解锁新花灯「':'放飞「')+NAMES[tint]+'」('+got.length+'/6) · 点右上角存明信片');
+  if(challengeTint){
+   if(tint===challengeTint){
+    challengeWon=true;window.__owwChallengeWon=true;
+    birdsay('点亮啦！换你考朋友',3.6);
+    showToast('点亮朋友的「'+NAMES[tint]+'」！点「考朋友」换你出题',4400);
+    return;
+   }
+   birdsay('是'+SHORT[tint]+'！再试'+POS[challengeTint],3.2);
+   showToast('实际亮起「'+NAMES[tint]+'」· 想试「'+NAMES[challengeTint]+'」请点彩虹'+POS[challengeTint]+'下雪',4400);
+   return;
+  }
+  showToast((isNew?'解锁新花灯「':'放飞「')+NAMES[tint]+'」('+got.length+'/6) · 点「考朋友」或存明信片',4000);
  };
  window.__owwSyncSky=function(m){
-  skyBtn.textContent=m===2?'☀ 回白天':m===1?'🌙 进星夜':'🌅 换黄昏';
+  skyBtn.textContent=m===2?'白天':m===1?'星夜':'星夜';
  };
  skyBtn.addEventListener('click',function(){
   if(typeof cycleSky==='function'){
    if(typeof mode!=='undefined'&&mode===0){cycleSky();cycleSky();}else{cycleSky();}
   }
  });
+ shareBtn.addEventListener('click',shareChallenge);
+ shareCopy.addEventListener('click',function(){
+  shareInput.focus();shareInput.select();
+  const ok=(()=>{try{return document.execCommand('copy');}catch(e){return false;}})();
+  if(ok)showToast('链接已复制',2400);
+  else showToast('请长按输入框手动复制链接',3000);
+ });
+ shareClose.addEventListener('click',function(){shareBar.classList.remove('show');});
  cardBtn.addEventListener('click',function(){
   const out=document.createElement('canvas');
   out.width=1080;out.height=1440;
@@ -9451,7 +9597,8 @@ function step(t){
   }
   ctx.fillStyle='#fbf8ef';ctx.fillRect(0,1176,1080,264);
   ctx.fillStyle='#163d30';ctx.font='bold 42px "Microsoft YaHei",sans-serif';
-  const title=lastTint?('今夜替你挂了一盏 · '+NAMES[lastTint]):'在一窗天气里留住这一刻';
+  const showTint=litThisRun||lastTint;
+  const title=showTint?('今夜替你挂了一盏 · '+NAMES[showTint]):'在一窗天气里留住这一刻';
   ctx.fillText(title,56,1254);
   ctx.fillStyle='#496858';ctx.font='28px "Microsoft YaHei",sans-serif';
   ctx.fillText('花灯图鉴 '+got.length+' / 6   ·   雪穿过彩虹不同位置，会开出不同颜色的灯',56,1310);
@@ -9459,14 +9606,39 @@ function step(t){
    ctx.beginPath();ctx.arc(74+(i-1)*52,1374,15,0,Math.PI*2);
    ctx.fillStyle=got.includes(i)?COLS[i]:'#d8d2c3';ctx.fill();
   }
-  ctx.fillStyle='#78897e';ctx.font='24px "Microsoft YaHei",sans-serif';ctx.textAlign='right';
-  ctx.fillText('一窗天气  ·  xhhemoing.github.io/one-window-weather',1024,1384);
+  ctx.fillStyle='#78897e';ctx.font='22px "Microsoft YaHei",sans-serif';ctx.textAlign='right';
+  const q=showTint?('?s='+worldId+'&m='+(mode===2?0:mode)+'&c='+showTint):'';
+  ctx.fillText('xhhemoing.github.io/one-window-weather/'+q,1024,1384);
   const a=document.createElement('a');
   a.download='one-window-weather-postcard.png';
   a.href=out.toDataURL('image/png');
   a.click();
-  showToast('明信片已保存，可直接晒到评论区或朋友圈');
+  showToast('明信片已保存，也可以点「考朋友」发挑战链接');
  });
+ window.__owwInitParams=function(){
+  const p=parseParams();
+  if(p.tint){challengeTint=p.tint;window.__owwChallenge=p.tint;syncCard();}
+  return p;
+ };
+ window.__owwApplyParams=function(p){
+  if(p.scene&&p.scene!==worldId)moveWindow(p.scene);
+  if(p.mode!==null){
+   const nextMode=p.tint&&p.mode===2?0:p.mode;
+   if(nextMode!==mode){mode=nextMode;scenery();}
+  }
+  if(window.__owwSyncSky)window.__owwSyncSky(mode);
+  if(p.tint){
+   const msg='挑战「'+NAMES[p.tint]+'」：落雨→阳光→点彩虹'+POS[p.tint]+'下雪';
+   birdsay('挑战'+SHORT[p.tint]+'灯！先落雨',4);
+   showToast(msg,4600);
+  }
+ };
 })();
-prepareArt().then(()=>{show(location.hash==='#detail'?'detail':'feed');requestAnimationFrame(step)}).catch(()=>{main.textContent='画面加载失败，请重新打开。'});
+prepareArt().then(()=>{
+ const p=window.__owwInitParams?window.__owwInitParams():{scene:null,mode:null,tint:0};
+ const openDetail=location.hash.startsWith('#detail')||(p.mode===2&&!p.tint);
+ show(openDetail?'detail':'feed');
+ if(window.__owwApplyParams)window.__owwApplyParams(p);
+ requestAnimationFrame(step);
+}).catch(()=>{main.textContent='画面加载失败，请重新打开。'});
 </script></body></html>
